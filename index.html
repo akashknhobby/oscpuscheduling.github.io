@@ -6,112 +6,103 @@
     <title>CPU SCHEDULING SIMULATOR</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <div class="grid-bg"></div>
+    <div class="scanlines"></div>
 
+    <!-- ═══ HEADER ═══ -->
     <header class="header">
       <div class="header-left">
-        <div class="app-logo">
-          <svg viewBox="0 0 40 40" width="36" height="36">
-            <rect
-              x="4"
-              y="4"
-              width="32"
-              height="32"
-              rx="2"
-              fill="none"
-              stroke="#914209"
-              stroke-width="1.5"
-            />
-            <rect
-              x="10"
-              y="10"
-              width="8"
-              height="8"
-              fill="#914209"
-              opacity="0.8"
-            />
-            <rect
-              x="22"
-              y="10"
-              width="8"
-              height="8"
-              fill="#914209"
-              opacity="0.3"
-            />
-            <rect
-              x="10"
-              y="22"
-              width="8"
-              height="8"
-              fill="#914209"
-              opacity="0.3"
-            />
-            <rect
-              x="22"
-              y="22"
-              width="8"
-              height="8"
-              fill="#914209"
-              opacity="0.8"
-            />
-            <line
-              x1="4"
-              y1="20"
-              x2="36"
-              y2="20"
-              stroke="#914209"
-              stroke-width="0.75"
-              opacity="0.4"
-            />
-            <line
-              x1="20"
-              y1="4"
-              x2="20"
-              y2="36"
-              stroke="#914209"
-              stroke-width="0.75"
-              opacity="0.4"
-            />
-          </svg>
-        </div>
+        <svg viewBox="0 0 44 44" width="44" height="44" class="logo-svg">
+          <rect
+            x="4"
+            y="4"
+            width="36"
+            height="36"
+            rx="2"
+            fill="none"
+            stroke="#914209"
+            stroke-width="1.5"
+          />
+          <rect
+            x="10"
+            y="10"
+            width="10"
+            height="10"
+            fill="#914209"
+            opacity="0.9"
+          />
+          <rect
+            x="24"
+            y="10"
+            width="10"
+            height="10"
+            fill="#914209"
+            opacity="0.3"
+          />
+          <rect
+            x="10"
+            y="24"
+            width="10"
+            height="10"
+            fill="#914209"
+            opacity="0.3"
+          />
+          <rect
+            x="24"
+            y="24"
+            width="10"
+            height="10"
+            fill="#914209"
+            opacity="0.9"
+          />
+          <line
+            x1="4"
+            y1="22"
+            x2="40"
+            y2="22"
+            stroke="#914209"
+            stroke-width="0.75"
+            opacity="0.4"
+          />
+          <line
+            x1="22"
+            y1="4"
+            x2="22"
+            y2="40"
+            stroke="#914209"
+            stroke-width="0.75"
+            opacity="0.4"
+          />
+        </svg>
         <div class="header-text">
-          <span class="header-org">OPERATING SYSTEMS MINIPROJECT</span>
+          <span class="header-eyebrow">24CSR013, 24CSR022, 24CSL370</span>
           <span class="header-title">CPU SCHEDULING SIMULATOR</span>
-          <span class="header-sub"
-            >24CSR013, 24CSR022, 24CSL370 // REAL-TIME SCHEDULER</span
-          >
         </div>
       </div>
       <div class="header-right">
-        <div class="status-panel">
-          <div class="status-item">
-            <span class="status-dot active"></span>
-            <span>SYSTEM ONLINE</span>
-          </div>
-          <div class="status-item">
-            <span class="status-dot"></span>
-            <span id="header-algo">ALGORITHM: --</span>
-          </div>
-          <div class="clock" id="sim-clock">00:00:00</div>
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span>OS MINI PROJECT</span>
         </div>
+        <div class="header-algo-badge" id="header-algo">FCFS</div>
+        <div class="clock" id="sim-clock">00:00:00</div>
       </div>
     </header>
 
-    <main class="main-layout">
-      <aside class="panel panel-left">
-        <div class="panel-header">
-          <span class="panel-tag">01</span>
-          <span>CONFIGURATION</span>
+    <main class="page">
+      <!-- ═══ SECTION 1: ALGORITHM + OPTIONS ═══ -->
+      <section class="card">
+        <div class="card-header">
+          <span class="card-tag">01</span>
+          <span class="card-title">ALGORITHM</span>
         </div>
-
-        <section class="config-section">
-          <label class="field-label">ALGORITHM SELECT</label>
+        <div class="card-body">
           <div class="algo-grid">
             <button class="algo-btn active" data-algo="FCFS">FCFS</button>
             <button class="algo-btn" data-algo="SJF">SJF</button>
@@ -121,66 +112,83 @@
             <button class="algo-btn" data-algo="MLQ">MLQ</button>
             <button class="algo-btn" data-algo="MLFQ">MLFQ</button>
           </div>
-        </section>
 
-        <!-- Standard options (quantum / preemptive toggle) -->
-        <section
-          class="config-section"
-          id="options-section"
-          style="display: none"
-        >
-          <div class="option-row" id="quantum-row" style="display: none">
-            <label class="field-label">TIME QUANTUM</label>
-            <div class="number-input-wrap">
-              <button class="num-btn" onclick="adjustQuantum(-1)">−</button>
-              <input
-                type="number"
-                id="time-quantum"
-                value="2"
-                min="1"
-                max="20"
-              />
-              <button class="num-btn" onclick="adjustQuantum(1)">+</button>
+          <!-- Standard options -->
+          <div id="options-section" style="display: none" class="options-strip">
+            <div class="option-row" id="quantum-row" style="display: none">
+              <span class="field-label">TIME QUANTUM</span>
+              <div class="number-input-wrap">
+                <button class="num-btn" onclick="adjustQuantum(-1)">−</button>
+                <input
+                  type="number"
+                  id="time-quantum"
+                  value="2"
+                  min="1"
+                  max="20"
+                />
+                <button class="num-btn" onclick="adjustQuantum(1)">+</button>
+              </div>
+            </div>
+            <div class="option-row" id="preempt-row" style="display: none">
+              <span class="field-label">PREEMPTIVE MODE</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="preemptive-toggle" />
+                <span class="toggle-track"
+                  ><span class="toggle-thumb"></span
+                ></span>
+                <span class="toggle-label" id="toggle-label">OFF</span>
+              </label>
             </div>
           </div>
-          <div class="option-row" id="preempt-row" style="display: none">
-            <label class="field-label">PREEMPTIVE MODE</label>
-            <label class="toggle-switch">
-              <input type="checkbox" id="preemptive-toggle" />
-              <span class="toggle-track"
-                ><span class="toggle-thumb"></span
-              ></span>
-              <span class="toggle-label" id="toggle-label">OFF</span>
-            </label>
-          </div>
-        </section>
 
-        <!-- MLQ Queue Config -->
-        <section class="config-section" id="mlq-config" style="display: none">
-          <div class="section-title-row">
-            <label class="field-label">QUEUE LEVELS</label>
-            <button class="btn-add-queue" onclick="addMlqQueue()">
-              + QUEUE
-            </button>
+          <!-- Algorithm info card -->
+          <div class="algo-info-inline">
+            <span class="algo-info-name" id="info-name">FCFS</span>
+            <span class="algo-info-desc" id="info-desc"
+              >First Come First Served. Processes execute in arrival order.
+              Simple but can cause the convoy effect — long jobs block shorter
+              ones.</span
+            >
+            <div class="algo-tags">
+              <span class="algo-tag" id="info-type">NON-PREEMPTIVE</span>
+              <span class="algo-tag" id="info-complexity">O(n)</span>
+            </div>
           </div>
+        </div>
+      </section>
+
+      <!-- ═══ SECTION 2: MLQ CONFIG (conditional) ═══ -->
+      <section class="card" id="mlq-config" style="display: none">
+        <div class="card-header">
+          <span class="card-tag">02a</span>
+          <span class="card-title">MULTILEVEL QUEUE CONFIG</span>
+          <button class="btn-add-queue" onclick="addMlqQueue()">
+            + ADD QUEUE
+          </button>
+        </div>
+        <div class="card-body">
           <div id="mlq-queue-list"></div>
-          <div class="field-hint">
-            Lower index = higher priority. Assign each process a queue number.
-            Within each queue a separate algorithm runs.
-          </div>
-        </section>
+          <p class="field-hint">
+            Lower index = higher priority. Each process is permanently assigned
+            to a queue. Within each queue, the configured algorithm runs
+            independently.
+          </p>
+        </div>
+      </section>
 
-        <!-- MLFQ Config -->
-        <section class="config-section" id="mlfq-config" style="display: none">
-          <div class="section-title-row">
-            <label class="field-label">FEEDBACK LEVELS</label>
-            <button class="btn-add-queue" onclick="addMlfqLevel()">
-              + LEVEL
-            </button>
-          </div>
+      <!-- ═══ SECTION 2b: MLFQ CONFIG (conditional) ═══ -->
+      <section class="card" id="mlfq-config" style="display: none">
+        <div class="card-header">
+          <span class="card-tag">02b</span>
+          <span class="card-title">FEEDBACK QUEUE CONFIG</span>
+          <button class="btn-add-queue" onclick="addMlfqLevel()">
+            + ADD LEVEL
+          </button>
+        </div>
+        <div class="card-body">
           <div id="mlfq-level-list"></div>
-          <div class="option-row" style="margin-top: 0.75rem">
-            <label class="field-label" style="margin: 0">AGING THRESHOLD</label>
+          <div class="option-row" style="margin-top: 1rem">
+            <span class="field-label">AGING THRESHOLD (units)</span>
             <div class="number-input-wrap">
               <button class="num-btn" onclick="adjustAging(-1)">−</button>
               <input
@@ -193,26 +201,30 @@
               <button class="num-btn" onclick="adjustAging(1)">+</button>
             </div>
           </div>
-          <div class="field-hint">
+          <p class="field-hint">
             Processes waiting longer than the aging threshold are promoted one
-            level to prevent starvation. Set to 0 to disable.
-          </div>
-        </section>
+            level to prevent starvation. Bottom level uses FCFS; all others use
+            RR with configurable quantum.
+          </p>
+        </div>
+      </section>
 
-        <!-- Process Input -->
-        <section class="config-section">
-          <div class="section-title-row">
-            <label class="field-label">ADD PROCESS</label>
-            <span class="pid-badge">NEXT: <span id="next-pid">P1</span></span>
-          </div>
+      <!-- ═══ SECTION 3: ADD PROCESSES ═══ -->
+      <section class="card">
+        <div class="card-header">
+          <span class="card-tag" id="add-proc-tag">02</span>
+          <span class="card-title">ADD PROCESSES</span>
+          <span class="pid-badge">NEXT: <span id="next-pid">P1</span></span>
+        </div>
+        <div class="card-body">
           <div class="process-form">
-            <div class="form-row" id="process-form-row">
+            <div class="form-fields" id="process-form-row">
               <div class="form-field">
-                <label>ARRIVAL</label>
+                <label class="form-field-label">ARRIVAL TIME</label>
                 <input type="number" id="inp-arrival" value="0" min="0" />
               </div>
               <div class="form-field">
-                <label>BURST</label>
+                <label class="form-field-label">BURST TIME</label>
                 <input
                   type="number"
                   id="inp-burst"
@@ -222,66 +234,63 @@
                 />
               </div>
               <div class="form-field" id="priority-field" style="display: none">
-                <label>PRIORITY</label>
+                <label class="form-field-label">PRIORITY</label>
                 <input type="number" id="inp-priority" value="1" min="1" />
               </div>
               <div class="form-field" id="queue-field" style="display: none">
-                <label>QUEUE</label>
+                <label class="form-field-label">QUEUE #</label>
                 <input type="number" id="inp-queue" value="0" min="0" />
               </div>
             </div>
             <button class="btn-add" onclick="addProcess()">
-              <span class="btn-icon">+</span> ADD PROCESS
+              + ADD PROCESS
             </button>
           </div>
-        </section>
-
-        <!-- Process List -->
-        <section class="config-section process-queue-section">
-          <div class="section-title-row">
-            <label class="field-label">PROCESS QUEUE</label>
-            <button class="btn-clear" onclick="clearAll()">CLEAR ALL</button>
-          </div>
-          <div class="process-table-wrap">
-            <table class="process-table">
-              <thead>
-                <tr>
-                  <th>PID</th>
-                  <th>ARR</th>
-                  <th>BRST</th>
-                  <th id="th-priority" style="display: none">PRI</th>
-                  <th id="th-queue" style="display: none">Q</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody id="process-tbody">
-                <tr class="empty-row">
-                  <td colspan="5">// NO PROCESSES ADDED</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <button class="btn-run" onclick="runSimulation()">
-          <span class="run-label">EXECUTE SIMULATION</span>
-          <span class="run-sub">RUN SCHEDULING ANALYSIS</span>
-        </button>
-      </aside>
-
-      <!-- CENTER -->
-      <section class="panel panel-center">
-        <div class="panel-header">
-          <span class="panel-tag">02</span>
-          <span>PROCESS TIMELINE DISPLAY</span>
-          <div class="header-decorations">
-            <span class="dec-line"></span>
-            <span class="status-badge" id="status-badge">READY</span>
-          </div>
         </div>
+      </section>
 
-        <div class="viz-section">
-          <div class="viz-label">GANTT CHART // CPU TIMELINE</div>
+      <!-- ═══ SECTION 4: PROCESS QUEUE TABLE ═══ -->
+      <section class="card">
+        <div class="card-header">
+          <span class="card-tag" id="queue-tag">03</span>
+          <span class="card-title">PROCESS QUEUE</span>
+          <button class="btn-clear" onclick="clearAll()">CLEAR ALL</button>
+        </div>
+        <div class="card-body no-pad">
+          <table class="process-table">
+            <thead>
+              <tr>
+                <th>PID</th>
+                <th>ARRIVAL</th>
+                <th>BURST</th>
+                <th id="th-priority" style="display: none">PRIORITY</th>
+                <th id="th-queue" style="display: none">QUEUE</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="process-tbody">
+              <tr class="empty-row">
+                <td colspan="5">// NO PROCESSES ADDED</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ═══ RUN BUTTON ═══ -->
+      <button class="btn-run" onclick="runSimulation()">
+        <span class="run-label">EXECUTE SIMULATION</span>
+        <span class="run-sub">RUN SCHEDULING ANALYSIS</span>
+      </button>
+
+      <!-- ═══ SECTION 5: GANTT CHART ═══ -->
+      <section class="card" id="results-card">
+        <div class="card-header">
+          <span class="card-tag" id="gantt-tag">04</span>
+          <span class="card-title">GANTT CHART // CPU TIMELINE</span>
+          <span class="status-badge" id="status-badge">READY</span>
+        </div>
+        <div class="card-body">
           <div class="gantt-container" id="gantt-container">
             <div class="gantt-placeholder">
               <div class="placeholder-icon">▣</div>
@@ -292,96 +301,97 @@
             </div>
           </div>
         </div>
+      </section>
 
-        <div class="stats-row">
-          <div class="stat-card">
-            <div class="stat-value" id="stat-cpu">—</div>
-            <div class="stat-label">CPU UTILIZATION</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value" id="stat-throughput">—</div>
-            <div class="stat-label">THROUGHPUT</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value" id="stat-awt">—</div>
-            <div class="stat-label">AVG WAIT TIME</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value" id="stat-att">—</div>
-            <div class="stat-label">AVG TURNAROUND</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value" id="stat-art">—</div>
-            <div class="stat-label">AVG RESPONSE</div>
-          </div>
+      <!-- ═══ SECTION 6: STATS ═══ -->
+      <section class="card">
+        <div class="card-header">
+          <span class="card-tag" id="stats-tag">05</span>
+          <span class="card-title">PERFORMANCE METRICS</span>
         </div>
-
-        <div class="viz-section">
-          <div class="viz-label">PROCESS ANALYSIS REPORT</div>
-          <div class="results-table-wrap">
-            <table class="results-table">
-              <thead>
-                <tr>
-                  <th>PID</th>
-                  <th>ARRIVAL</th>
-                  <th>BURST</th>
-                  <th>COMPLETION</th>
-                  <th>TURNAROUND</th>
-                  <th>WAITING</th>
-                  <th>RESPONSE</th>
-                </tr>
-              </thead>
-              <tbody id="results-tbody">
-                <tr class="empty-row">
-                  <td colspan="7">// RUN SIMULATION TO GENERATE REPORT</td>
-                </tr>
-              </tbody>
-            </table>
+        <div class="card-body no-pad">
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-value" id="stat-cpu">—</div>
+              <div class="stat-label">CPU UTILIZATION</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-throughput">—</div>
+              <div class="stat-label">THROUGHPUT</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-awt">—</div>
+              <div class="stat-label">AVG WAIT TIME</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-att">—</div>
+              <div class="stat-label">AVG TURNAROUND</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-art">—</div>
+              <div class="stat-label">AVG RESPONSE</div>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- RIGHT -->
-      <aside class="panel panel-right">
-        <div class="panel-header">
-          <span class="panel-tag">03</span>
-          <span>SYSTEM LOG</span>
+      <!-- ═══ SECTION 7: RESULTS TABLE ═══ -->
+      <section class="card">
+        <div class="card-header">
+          <span class="card-tag" id="report-tag">06</span>
+          <span class="card-title">PROCESS ANALYSIS REPORT</span>
         </div>
+        <div class="card-body no-pad">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th>PID</th>
+                <th>ARRIVAL</th>
+                <th>BURST</th>
+                <th>COMPLETION</th>
+                <th>TURNAROUND</th>
+                <th>WAITING</th>
+                <th>RESPONSE</th>
+              </tr>
+            </thead>
+            <tbody id="results-tbody">
+              <tr class="empty-row">
+                <td colspan="7">// RUN SIMULATION TO GENERATE REPORT</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-        <div class="algo-info-card">
-          <div class="algo-info-name" id="info-name">FCFS</div>
-          <div class="algo-info-desc" id="info-desc">
-            First Come First Served. Processes execute in arrival order. Simple
-            but can cause the convoy effect — long jobs block shorter ones.
+      <!-- ═══ SECTION 8: LOG + LEGEND ═══ -->
+      <section class="card">
+        <div class="card-header">
+          <span class="card-tag">07</span>
+          <span class="card-title">EXECUTION LOG</span>
+        </div>
+        <div class="card-body">
+          <div class="log-terminal" id="log-terminal">
+            <div class="log-entry log-info">// SYSTEM INITIALIZED</div>
+            <div class="log-entry log-info">// AWAITING OPERATOR INPUT</div>
+            <div class="log-entry log-warn">// ADD PROCESSES TO BEGIN</div>
           </div>
-          <div class="algo-tags">
-            <span class="algo-tag" id="info-type">NON-PREEMPTIVE</span>
-            <span class="algo-tag" id="info-complexity">O(n)</span>
+          <div
+            class="field-label"
+            style="margin-top: 1.5rem; margin-bottom: 0.75rem"
+          >
+            PROCESS COLOR MAP
+          </div>
+          <div class="color-legend" id="color-legend">
+            <div class="legend-placeholder">// NO PROCESSES ADDED YET</div>
           </div>
         </div>
-
-        <div class="viz-label" style="margin: 1rem 1.25rem 0.5rem">
-          EXECUTION LOG
-        </div>
-        <div class="log-terminal" id="log-terminal">
-          <div class="log-entry log-info">// SYSTEM INITIALIZED</div>
-          <div class="log-entry log-info">// AWAITING OPERATOR INPUT</div>
-          <div class="log-entry log-warn">// ADD PROCESSES TO BEGIN</div>
-        </div>
-
-        <div class="viz-label" style="margin: 1rem 1.25rem 0.5rem">
-          PROCESS COLOR MAP
-        </div>
-        <div class="color-legend" id="color-legend">
-          <div class="legend-placeholder">// NO PROCESSES</div>
-        </div>
-      </aside>
+      </section>
     </main>
 
     <footer class="footer">
-      <span>CPU SCHEDULING SIMULATOR // PROCESS MANAGEMENT UNIT</span>
-      <span>v2.0 — ALL ALGORITHMS SUPPORTED</span>
-      <span>EDUCATIONAL USE</span>
+      <span>CPU SCHEDULING SIMULATOR</span>
+      <span>OS MINI PROJECT</span>
+      <span>CSE - A</span>
     </footer>
 
     <script src="scheduler.js"></script>

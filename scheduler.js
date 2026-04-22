@@ -112,7 +112,7 @@ function updateAlgoUI() {
   document.getElementById("info-desc").textContent = info.desc;
   document.getElementById("info-type").textContent = info.type;
   document.getElementById("info-complexity").textContent = info.complexity;
-  document.getElementById("header-algo").textContent = `ALGORITHM: ${algo}`;
+  document.getElementById("header-algo").textContent = algo;
 
   // Standard options
   const optSec = document.getElementById("options-section");
